@@ -7,3 +7,4 @@ logs/
 .DS_Store*.p8
 orchestration/keys/
 orchestration/data/*.csv
+**/.user.yml
