@@ -2,7 +2,7 @@
 -- A stream records rows that arrived since it was last read. The task wakes up only
 -- when the stream has data and logs how many rows landed (a lightweight load audit).
 USE ROLE LOADER;
-USE WAREHOUSE WH_XS;
+USE WAREHOUSE COMPUTE_WH;
 USE SCHEMA PH_WAREHOUSE.RAW;
 
 CREATE TABLE IF NOT EXISTS load_audit (
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS load_audit (
 CREATE OR REPLACE STREAM monthly_prices_stream ON TABLE monthly_prices APPEND_ONLY = TRUE;
 
 CREATE OR REPLACE TASK audit_monthly_prices
-  WAREHOUSE = WH_XS
+  WAREHOUSE = COMPUTE_WH
   SCHEDULE  = '5 MINUTE'
   WHEN SYSTEM$STREAM_HAS_DATA('MONTHLY_PRICES_STREAM')
 AS

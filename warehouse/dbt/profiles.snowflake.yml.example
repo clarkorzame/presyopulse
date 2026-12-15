@@ -1,14 +1,15 @@
-# Copy to ~/.dbt/profiles.yml and set the environment variables (never commit credentials).
+# Copy to ~/.dbt/profiles.yml. Key-pair login (new Snowflake accounts require MFA for passwords).
+# Run dbt from warehouse/dbt with:  dbt build --profiles-dir ~/.dbt
 ph_warehouse:
   target: prod
   outputs:
     prod:
       type: snowflake
-      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"   # e.g. abc12345.ap-southeast-1
-      user: "{{ env_var('SNOWFLAKE_USER') }}"
-      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      account: YOUR_ORG-YOUR_ACCOUNT
+      user: DBT_USER
+      private_key_path: /Users/YOU/.snowflake/rsa_key.p8
       role: TRANSFORMER
       database: PH_WAREHOUSE
-      warehouse: WH_XS
+      warehouse: COMPUTE_WH
       schema: ANALYTICS
       threads: 4

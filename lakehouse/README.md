@@ -49,13 +49,13 @@ pytest -q
 4. Run notebooks 01 → 02 → 03 (widgets default to the Volume path), then 04 for screenshots and 05 to export CSVs for Snowflake.
 5. Schedule 01→03 as a Databricks Workflow (job with 3 dependent tasks).
 
-## Results (fill in from YOUR run, do not estimate)
+## Results (my Databricks run)
 | Metric | Value |
 |---|---|
-| Raw rows ingested (bronze) | _ |
-| Valid rows (silver) | _ |
-| Rejected rows, by reason | _ |
-| Duplicates removed | _ |
-| Gold tables / rows | _ |
-| End-to-end runtime | _ |
-| Re-run with no new files: rows added | 0 (verify) |
+| Raw rows ingested (bronze) | 250,081 |
+| Valid rows (silver) | 250,081 |
+| Rejected rows on the real data | 0 (the WFP file is clean) |
+| Quarantine test | 5-row file with 1 good row and 4 bad rows: 4 rows rejected, one per reason |
+| Duplicates removed | 0 |
+| Gold rows | 87,682 monthly, 6,802 regional gaps |
+| Coverage | 2000-01 to 2026-11, 17 regions, 108 markets, 73 commodities |

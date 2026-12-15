@@ -35,36 +35,34 @@ Grain of the fact: one row per **month × region × commodity version**.
 | 4 singular tests + generic tests (unique, not_null, relationships) | Catches double loads, orphan keys, bad prices, broken SCD2 |
 
 ## What has been tested and what hasn't
-- **Tested (locally on DuckDB):** all dbt models, snapshot, incremental fact, and 31 dbt tests pass, and
-  `check_scd2.py` verifies the SCD2 behaviour on synthetic sample data.
-- **NOT tested (needs your Snowflake account):** the `snowflake/*.sql` scripts (roles, stage, COPY INTO,
-  stream, task) and the dbt run against Snowflake. If something errors, send me the message and I will fix it.
+## Tested
+- Locally on DuckDB: models, snapshot, incremental fact and the SCD2 check (`scripts/check_scd2.py`).
+- On Snowflake: `dbt build` ran end to end and all 31 checks passed (23 data tests plus models and snapshot).
+  Row counts reconcile with the Databricks gold tables.
 
 ## Run locally (no cloud needed)
-```bash
-pip install -r requirements.txt
-./scripts/run_local_demo.sh      # load 1 -> build -> load 2 (category change) -> build -> verify SCD2
-```
-The sample data is **synthetic** (`scripts/make_sample_data.py`). Do not report numbers from it.
+    pip install -r requirements.txt
+    ./scripts/run_local_demo.sh
+The sample data is synthetic (`scripts/make_sample_data.py`). Do not report numbers from it.
 
 ## Run on Snowflake
-1. Create the Snowflake trial account only when you are ready to do steps 2-6 in one sitting (30-day clock).
-2. Run `snowflake/00_setup.sql` as ACCOUNTADMIN; grant the roles to your user.
-3. In Databricks run notebook 05 (Part 1), download the two CSVs, rename them `gold_monthly_prices.csv` and `gold_regional_price_gap.csv`.
-4. Upload them to the stage and run `snowflake/01_load_raw.sql`.
-5. Copy `dbt/profiles.snowflake.yml.example` to `~/.dbt/profiles.yml`, set the env vars, then:
-   ```bash
-   pip install dbt-core dbt-snowflake
-   cd dbt && dbt build
-   ```
-6. Optionally run `snowflake/02_streams_tasks.sql`, then **suspend the task** when done.
-7. Take screenshots: dbt lineage graph (`dbt docs generate && dbt docs serve`), the star schema tables, a time-travel / SCD2 query.
+1. Create a Snowflake trial account (30 days).
+2. Run `snowflake/00_setup.sql` (Snowsight runs one statement at a time, see the comments in the file).
+3. Run Databricks notebook 05 and download the two gold CSVs, renamed `gold_monthly_prices.csv` and `gold_regional_price_gap.csv`.
+4. Run `snowflake/01_load_raw.sql` and upload the CSVs to `GOLD_STAGE`.
+5. Create a key pair and a service user for dbt:
+       openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out rsa_key.p8 -nocrypt
+       openssl rsa -in rsa_key.p8 -pubout -out rsa_key.pub
+   then in Snowsight: `CREATE USER DBT_USER TYPE = SERVICE DEFAULT_ROLE = TRANSFORMER DEFAULT_WAREHOUSE = COMPUTE_WH RSA_PUBLIC_KEY = '<key body>';`
+   and `GRANT ROLE TRANSFORMER TO USER DBT_USER;` (never commit the private key).
+6. Copy `dbt/profiles.snowflake.yml.example` to `~/.dbt/profiles.yml` and fill it in.
+7. `cd dbt && dbt build --profiles-dir ~/.dbt`
 
-## Results (fill in from YOUR Snowflake run)
+## Results (my Snowflake run)
 | Metric | Value |
 |---|---|
-| Rows in `fact_monthly_price` | _ |
-| Commodity versions in `dim_commodity` (SCD2) | _ |
-| dbt tests passing | _ / _ |
-| Credits used end to end | _ |
-| `dbt build` runtime on XSMALL | _ |
+| Rows in `fact_monthly_price` | 87,682 |
+| Rows in `mart_regional_price_gap` | 6,802 |
+| `dim_commodity` / `dim_region` / `dim_date` | 70 / 17 / 321 |
+| dbt checks passing | 31 / 31 (23 data tests) |
+| `dbt build` runtime | about 24 s on an X-Small warehouse |
