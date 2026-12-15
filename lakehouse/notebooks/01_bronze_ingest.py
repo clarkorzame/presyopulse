@@ -10,8 +10,8 @@ from pyspark.sql import functions as F
 from lakehouse import config as C
 
 # Free Edition: use a Unity Catalog Volume (create it once, see README). S3 paths also work on paid workspaces.
-dbutils.widgets.text("raw_path", "/Volumes/main/ph_economic/raw/wfp_food_prices/")
-dbutils.widgets.text("meta_path", "/Volumes/main/ph_economic/raw/_meta/bronze_food_prices")
+dbutils.widgets.text("raw_path", "/Volumes/workspace/ph_economic/raw/wfp_food_prices/")
+dbutils.widgets.text("meta_path", "/Volumes/workspace/ph_economic/raw/_meta/bronze_food_prices")
 raw_path, meta_path = dbutils.widgets.get("raw_path"), dbutils.widgets.get("meta_path")
 
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {C.CATALOG}.{C.SCHEMA}")

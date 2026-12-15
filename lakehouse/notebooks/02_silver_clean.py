@@ -9,6 +9,7 @@ import sys; sys.path.append("../src")
 from pyspark.sql import functions as F
 from delta.tables import DeltaTable
 from lakehouse import config as C, transforms as T
+spark.conf.set("spark.sql.ansi.enabled", "false")
 
 # COMMAND ----------
 # Incremental window: only new bronze rows

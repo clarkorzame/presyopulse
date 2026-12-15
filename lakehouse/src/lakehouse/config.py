@@ -1,5 +1,5 @@
 """Names used across notebooks. Change CATALOG/SCHEMA to match your workspace."""
-CATALOG = "main"
+CATALOG = "workspace"
 SCHEMA = "ph_economic"
 
 BRONZE = f"{CATALOG}.{SCHEMA}.bronze_food_prices"
