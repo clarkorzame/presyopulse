@@ -1,0 +1,13 @@
+ph_warehouse:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: DBPTQPC-MA63696
+      user: DBT_USER
+      private_key_path: /opt/airflow/keys/rsa_key.p8
+      role: TRANSFORMER
+      database: PH_WAREHOUSE
+      warehouse: COMPUTE_WH
+      schema: ANALYTICS
+      threads: 4

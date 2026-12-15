@@ -1,0 +1,19 @@
+services:
+  airflow:
+    build: .
+    command: standalone
+    ports: ["8080:8080"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      SNOWFLAKE_ACCOUNT: "DBPTQPC-MA63696"
+      SNOWFLAKE_USER: "DBT_USER"
+      SNOWFLAKE_KEY_PATH: "/opt/airflow/keys/rsa_key.p8"
+      DBT_LOG_PATH: "/tmp/dbt_logs"
+      DBT_TARGET_PATH: "/tmp/dbt_target"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./profiles:/opt/airflow/dbt_profiles
+      - ./keys:/opt/airflow/keys:ro
+      - ./data:/opt/airflow/data
+      - ../warehouse/dbt:/opt/airflow/dbt
