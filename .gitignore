@@ -8,3 +8,6 @@ logs/
 orchestration/keys/
 orchestration/data/*.csv
 **/.user.yml
+taglishlens/data/
+taglishlens/mlruns/
+taglishlens/models/*.joblib
