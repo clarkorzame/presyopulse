@@ -1,4 +1,5 @@
 # PresyoPulse: Philippine Food Price Data Platform
+![CI](https://github.com/clarkorzame/presyopulse/actions/workflows/ci.yml/badge.svg)
 
 An end-to-end data platform on public Philippine food price data (WFP / Humanitarian Data Exchange).
 
