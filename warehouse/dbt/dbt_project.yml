@@ -1,0 +1,22 @@
+name: ph_warehouse
+version: "1.0.0"
+config-version: 2
+profile: ph_warehouse
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  ph_warehouse:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+snapshots:
+  ph_warehouse:
+    +target_schema: snapshots

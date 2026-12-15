@@ -1,0 +1,49 @@
+month,region,category,commodity,unit,avg_price_php,n_obs,mom_pct_change
+2026-01-01,NCR,cereals and tubers,"Rice (regular, milled)",KG,56.0,12,
+2026-01-01,NCR,vegetables and fruits,Onions (red),KG,132.0,12,
+2026-01-01,NCR,"meat, fish and eggs",Pork (with bones),KG,365.0,12,
+2026-01-01,NCR,"meat, fish and eggs",Eggs,30 pcs,281.5,12,
+2026-01-01,Region IV-A,cereals and tubers,"Rice (regular, milled)",KG,51.0,12,
+2026-01-01,Region IV-A,vegetables and fruits,Onions (red),KG,120.0,12,
+2026-01-01,Region IV-A,"meat, fish and eggs",Pork (with bones),KG,332.0,12,
+2026-01-01,Region IV-A,"meat, fish and eggs",Eggs,30 pcs,256.0,12,
+2026-01-01,Region VII,cereals and tubers,"Rice (regular, milled)",KG,47.0,12,
+2026-01-01,Region VII,vegetables and fruits,Onions (red),KG,110.4,12,
+2026-01-01,Region VII,"meat, fish and eggs",Pork (with bones),KG,305.6,12,
+2026-01-01,Region VII,"meat, fish and eggs",Eggs,30 pcs,235.6,12,
+2026-02-01,NCR,cereals and tubers,"Rice (regular, milled)",KG,57.1,12,1.96
+2026-02-01,NCR,vegetables and fruits,Onions (red),KG,134.64,12,2.0
+2026-02-01,NCR,"meat, fish and eggs",Pork (with bones),KG,372.26,12,1.99
+2026-02-01,NCR,"meat, fish and eggs",Eggs,30 pcs,287.11,12,1.99
+2026-02-01,Region IV-A,cereals and tubers,"Rice (regular, milled)",KG,52.0,12,1.96
+2026-02-01,Region IV-A,vegetables and fruits,Onions (red),KG,122.4,12,2.0
+2026-02-01,Region IV-A,"meat, fish and eggs",Pork (with bones),KG,338.6,12,1.99
+2026-02-01,Region IV-A,"meat, fish and eggs",Eggs,30 pcs,261.1,12,1.99
+2026-02-01,Region VII,cereals and tubers,"Rice (regular, milled)",KG,47.92,12,1.96
+2026-02-01,Region VII,vegetables and fruits,Onions (red),KG,112.61,12,2.0
+2026-02-01,Region VII,"meat, fish and eggs",Pork (with bones),KG,311.67,12,1.99
+2026-02-01,Region VII,"meat, fish and eggs",Eggs,30 pcs,240.29,12,1.99
+2026-03-01,NCR,cereals and tubers,"Rice (regular, milled)",KG,58.2,12,1.93
+2026-03-01,NCR,vegetables and fruits,Onions (red),KG,137.28,12,1.96
+2026-03-01,NCR,"meat, fish and eggs",Pork (with bones),KG,379.52,12,1.95
+2026-03-01,NCR,"meat, fish and eggs",Eggs,30 pcs,292.72,12,1.95
+2026-03-01,Region IV-A,cereals and tubers,"Rice (regular, milled)",KG,53.0,12,1.92
+2026-03-01,Region IV-A,vegetables and fruits,Onions (red),KG,124.8,12,1.96
+2026-03-01,Region IV-A,"meat, fish and eggs",Pork (with bones),KG,345.2,12,1.95
+2026-03-01,Region IV-A,"meat, fish and eggs",Eggs,30 pcs,266.2,12,1.95
+2026-03-01,Region VII,cereals and tubers,"Rice (regular, milled)",KG,48.84,12,1.92
+2026-03-01,Region VII,vegetables and fruits,Onions (red),KG,114.82,12,1.96
+2026-03-01,Region VII,"meat, fish and eggs",Pork (with bones),KG,317.74,12,1.95
+2026-03-01,Region VII,"meat, fish and eggs",Eggs,30 pcs,244.98,12,1.95
+2026-04-01,NCR,cereals and tubers,"Rice (regular, milled)",KG,59.3,12,1.89
+2026-04-01,NCR,vegetables and fruits,Onions (red),KG,139.92,12,1.92
+2026-04-01,NCR,"meat, fish and eggs",Pork (with bones),KG,386.78,12,1.91
+2026-04-01,NCR,"meat, fish and eggs",Eggs,30 pcs,298.33,12,1.92
+2026-04-01,Region IV-A,cereals and tubers,"Rice (regular, milled)",KG,54.0,12,1.89
+2026-04-01,Region IV-A,vegetables and fruits,Onions (red),KG,127.2,12,1.92
+2026-04-01,Region IV-A,"meat, fish and eggs",Pork (with bones),KG,351.8,12,1.91
+2026-04-01,Region IV-A,"meat, fish and eggs",Eggs,30 pcs,271.3,12,1.92
+2026-04-01,Region VII,cereals and tubers,"Rice (regular, milled)",KG,49.76,12,1.88
+2026-04-01,Region VII,vegetables and fruits,Onions (red),KG,117.02,12,1.92
+2026-04-01,Region VII,"meat, fish and eggs",Pork (with bones),KG,323.82,12,1.91
+2026-04-01,Region VII,"meat, fish and eggs",Eggs,30 pcs,249.68,12,1.92

@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Gold-layer tables exported from the Databricks lakehouse (Part 1).
+    tables:
+      - name: monthly_prices
+      - name: regional_price_gap

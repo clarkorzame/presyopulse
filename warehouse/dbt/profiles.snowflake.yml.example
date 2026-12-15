@@ -1,0 +1,14 @@
+# Copy to ~/.dbt/profiles.yml and set the environment variables (never commit credentials).
+ph_warehouse:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"   # e.g. abc12345.ap-southeast-1
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      database: PH_WAREHOUSE
+      warehouse: WH_XS
+      schema: ANALYTICS
+      threads: 4

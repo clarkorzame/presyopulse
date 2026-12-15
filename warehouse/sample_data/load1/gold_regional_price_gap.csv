@@ -1,0 +1,17 @@
+month,commodity,unit,n_regions,max_price_php,min_price_php,priciest_region,cheapest_region,gap_pct
+2026-01-01,"Rice (regular, milled)",KG,3,56.0,47.0,NCR,Region VII,19.15
+2026-01-01,Onions (red),KG,3,132.0,110.4,NCR,Region VII,19.57
+2026-01-01,Pork (with bones),KG,3,365.0,305.6,NCR,Region VII,19.44
+2026-01-01,Eggs,30 pcs,3,281.5,235.6,NCR,Region VII,19.48
+2026-02-01,"Rice (regular, milled)",KG,3,57.1,47.92,NCR,Region VII,19.16
+2026-02-01,Onions (red),KG,3,134.64,112.61,NCR,Region VII,19.56
+2026-02-01,Pork (with bones),KG,3,372.26,311.67,NCR,Region VII,19.44
+2026-02-01,Eggs,30 pcs,3,287.11,240.29,NCR,Region VII,19.48
+2026-03-01,"Rice (regular, milled)",KG,3,58.2,48.84,NCR,Region VII,19.16
+2026-03-01,Onions (red),KG,3,137.28,114.82,NCR,Region VII,19.56
+2026-03-01,Pork (with bones),KG,3,379.52,317.74,NCR,Region VII,19.44
+2026-03-01,Eggs,30 pcs,3,292.72,244.98,NCR,Region VII,19.49
+2026-04-01,"Rice (regular, milled)",KG,3,59.3,49.76,NCR,Region VII,19.17
+2026-04-01,Onions (red),KG,3,139.92,117.02,NCR,Region VII,19.57
+2026-04-01,Pork (with bones),KG,3,386.78,323.82,NCR,Region VII,19.44
+2026-04-01,Eggs,30 pcs,3,298.33,249.68,NCR,Region VII,19.48

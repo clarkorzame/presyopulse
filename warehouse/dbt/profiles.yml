@@ -1,0 +1,10 @@
+# Local profile (DuckDB) used for development and CI. No cloud account needed.
+# For Snowflake, copy profiles.snowflake.yml.example to ~/.dbt/profiles.yml.
+ph_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      schema: analytics
+      threads: 1
